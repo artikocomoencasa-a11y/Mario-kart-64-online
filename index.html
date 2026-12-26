@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mario Kart 64 Online con Mods</title>
+<style>
+body{margin:0;font-family:Arial;background:linear-gradient(#1b2a6b,#0b1030);color:#fff;text-align:center;padding:16px}
+h1{font-size:32px;margin:8px}.rojo{color:#ff3b30}.amarillo{color:#ffd60a}
+input{width:90%;max-width:340px;padding:13px;margin:6px;border:0;border-radius:12px;font-size:16px}
+button{width:92%;max-width:360px;padding:15px;margin:6px;border:0;border-radius:14px;font-size:18px;font-weight:bold}
+.rapida{background:#ff3b30;color:#fff}.sala{background:#ffd60a}.codigo{background:#32d74b;color:#fff}
+.pers{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:380px;margin:8px auto}
+.p{width:78px;padding:10px 0;background:#ffffff22;border:3px solid transparent;border-radius:14px;font-size:26px}
+.p small{display:block;font-size:13px}.p.sel{border-color:#ffd60a;background:#ffffff44}
+.salas{max-width:360px;margin:10px auto;text-align:left}
+.fila{background:#ffffff1a;border-radius:12px;padding:12px;margin:6px 0;display:flex;justify-content:space-between}
+.fila button{width:auto;padding:8px 14px;margin:0;font-size:15px;background:#32d74b;color:#fff}
+#barra{display:none;width:92%;max-width:360px;height:22px;background:#333;border-radius:12px;margin:14px auto;overflow:hidden}
+#relleno{height:100%;width:0;background:#32d74b}
+</style></head><body>
+<h1><span class="rojo">Mario Kart 64</span><br><span class="amarillo">Online con Mods</span></h1>
+<input id="apodo" placeholder="Tu apodo">
+<p><b>Escoge personaje</b></p>
+<div class="pers" id="pers"></div>
+<button class="rapida" onclick="entrar('Carrera rápida')">🏁 Carrera rápida</button>
+<button class="sala" onclick="entrar('Sala privada')">🔐 Crear sala privada</button>
+<input id="cod" placeholder="Código de sala">
+<button class="codigo" onclick="entrar('Sala '+document.getElementById('cod').value)">➡️ Unirse con código</button>
+<p><b>Salas abiertas</b></p>
+<div class="salas" id="salas"></div>
+<div id="barra"><div id="relleno"></div></div><p id="estado"></p>
+<script>
+let personaje='Mario';
+let lista=[['🍄','Mario'],['🟢','Luigi'],['👑','Peach'],['🦖','Yoshi'],['🐢','Bowser'],['🍌','DK'],['💀','Wario'],['🍄','Toad']];
+let cont=document.getElementById('pers');
+lista.forEach((x,i)=>{let d=document.createElement('div');d.className='p'+(i==0?' sel':'');
+d.innerHTML=x[0]+'<small>'+x[1]+'</small>';
+d.onclick=()=>{document.querySelectorAll('.p').forEach(e=>e.classList.remove('sel'));d.classList.add('sel');personaje=x[1]};
+cont.appendChild(d)});
+let salas=[['Sala de Colombia','Mod: Velocidad loca','5/8'],['Pistas locas','Mod: Pistas nuevas','3/8'],['Sin mods','Original','7/8']];
+let sc=document.getElementById('salas');
+salas.forEach(s=>{let d=document.createElement('div');d.className='fila';
+d.innerHTML='<span><b>'+s[0]+'</b><br><small>'+s[1]+' · '+s[2]+'</small></span>';
+let b=document.createElement('button');b.textContent='Entrar';b.onclick=()=>entrar(s[0]);
+d.appendChild(b);sc.appendChild(d)});
+function entrar(sala){
+let apodo=document.getElementById('apodo').value||'Jugador';
+let barra=document.getElementById('barra'),r=document.getElementById('relleno'),e=document.getElementById('estado');
+barra.style.display='block';let p=0;
+e.textContent=apodo+' ('+personaje+'), descargando mod de '+sala+'...';
+let t=setInterval(()=>{p+=10;r.style.width=p+'%';
+if(p>=100){clearInterval(t);e.textContent='✅ Mod listo. Entrando a '+sala+' con '+personaje+'...'}},200);
+}
+</script></body></html>
